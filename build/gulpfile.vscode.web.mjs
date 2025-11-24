@@ -148,7 +148,7 @@ gulp.task(minifyVSCodeWebTask);
  * @param {string} destinationFolderName
  */
 function packageTask(sourceFolderName, destinationFolderName) {
-	const destination = path.join(BUILD_ROOT, destinationFolderName);
+	const destination = path.join(REPO_ROOT, destinationFolderName);
 
 	return () => {
 		const src = gulp.src(sourceFolderName + '/**', { base: '.' })
@@ -227,7 +227,7 @@ const dashed = (/** @type {string} */ str) => (str ? `-${str}` : ``);
 	const vscodeWebTaskCI = task.define(`vscode-web${dashed(minified)}-ci`, task.series(
 		compileWebExtensionsBuildTask,
 		minified ? minifyVSCodeWebTask : bundleVSCodeWebTask,
-		util.rimraf(path.join(BUILD_ROOT, destinationFolderName)),
+		util.rimraf(path.join(REPO_ROOT, destinationFolderName)),
 		packageTask(sourceFolderName, destinationFolderName)
 	));
 	gulp.task(vscodeWebTaskCI);
